@@ -1,0 +1,87 @@
+# Cairo University Handbook Chatbot (CrewAI + RAG)
+
+This project is a simple chatbot that answers student questions using the Cairo University FEPS Student Handbook. 
+I built it to practice CrewAI, RAG, and working with PDFs as a knowledge base.
+
+The chatbot only uses the handbook as the source. If the answer is not found in the manual, it will reply with “Not found in the manual.”  
+It also shows the page numbers used when it finds information.
+
+## What the project does
+- Loads the FEPS handbook PDF.
+- Splits the PDF into chunks and embeds it (handled automatically by PDFSearchTool).
+- Uses a Retriever Agent to search for relevant sections.
+- Uses an Answer Agent to write the final answer only from the retrieved text.
+- Allows interaction through a simple CLI (terminal loop) or Streamlit (optional).
+
+## Tools and libraries I used
+- Python
+- CrewAI (agents, tasks, orchestration)
+- CrewAI Tools → PDFSearchTool for the handbook ingestion and searching
+- pypdf
+- chromadb (used internally)
+- streamlit (optional UI)
+- sentence-transformers (optional for embedding if needed)
+- dotenv (for environment variables)
+
+## How to run the project (local environment)
+1. Create a virtual environment:
+python -m venv .venv
+source .venv/bin/activate
+
+markdown
+Copy code
+
+2. Install requirements:
+pip install -r requirements.txt
+
+css
+Copy code
+
+3. Add your OpenAI API Key in the code:
+os.environ["OPENAI_API_KEY"] = "your-key-here"
+
+csharp
+Copy code
+
+4. Make sure the PDF file is available and the path in the code is correct:
+pdf_search_tool = PDFSearchTool(pdf="path/to/FEPS_student_handbook.pdf")
+
+markdown
+Copy code
+
+5. Run the chatbot in the terminal:
+python x.py
+
+python
+Copy code
+
+6. (Optional) Run with Streamlit:
+streamlit run x.py
+
+markdown
+Copy code
+
+## How the chatbot works
+- The PDFSearchTool loads the handbook, chunks it, embeds the text, and stores it in a vector database automatically.
+- The Retriever Agent searches the PDF for the user’s question.
+- The Answer Agent writes the answer based only on what was found.
+- The answer is shown with page numbers.
+- If nothing useful is found, the bot says: “Not found in the manual.”
+
+## Example questions I used
+- How many credits do I need to graduate?
+- What are the add/drop rules?
+- Can I change my major?
+- What is the attendance rule?
+- A question that doesn’t exist (to show the “Not found in the manual” output).
+
+## Updating the handbook
+If I want to use a different PDF in the future:
+- Replace the PDF file.
+- Update the PDF path in the code.
+- The tool will rebuild the index automatically.
+
+## Notes
+- This project is for learning purposes.
+- The chatbot doesn’t store any personal data.
+- All answers are grounded only in the handbook content.

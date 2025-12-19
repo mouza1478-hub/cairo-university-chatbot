@@ -1,0 +1,6 @@
+crewai
+crewai-tools
+pypdf
+chromadb
+streamlit
+python-dotenv
